@@ -34,12 +34,7 @@ beforeEach(() => {
   }
   product = {
     retrieveProductCollection: vi.fn(async () => ({ id: "pcol_a" })),
-    retrieveProductCategory: vi.fn(async () => ({
-      id: "pcat_a",
-      is_active: true,
-      is_internal: false,
-      metadata: { merchant_note: "unchanged" },
-    })),
+    listProductCategories: vi.fn(async () => [{ id: "pcat_a" }]),
   }
   scope = {
     resolve: (name: string) =>
@@ -145,19 +140,22 @@ it("refuses missing owners, stale writes, unsafe URLs and preserves records afte
   expect(rows).toHaveLength(0)
 })
 it("does not expose inactive/internal categories and ignores native metadata as an image source", async () => {
-  product.retrieveProductCategory.mockResolvedValueOnce({
-    is_active: false,
-    is_internal: false,
-  })
+  product.listProductCategories.mockResolvedValueOnce([])
   await expect(readArtwork(scope, "category", "owner", true)).rejects.toThrow(
     "not found"
   )
-  product.retrieveProductCategory.mockResolvedValueOnce({
-    is_active: true,
-    is_internal: true,
-  })
-  await expect(readArtwork(scope, "category", "owner", true)).rejects.toThrow(
+  expect(product.listProductCategories).toHaveBeenCalledWith(
+    { id: "owner", is_active: true, is_internal: false },
+    { select: ["id"], take: 1 }
+  )
+  expect(images.listExtraImages).not.toHaveBeenCalled()
+  product.listProductCategories.mockResolvedValueOnce([])
+  await expect(readArtwork(scope, "category", "missing")).rejects.toThrow(
     "not found"
+  )
+  expect(product.listProductCategories).toHaveBeenLastCalledWith(
+    { id: "missing" },
+    { select: ["id"], take: 1 }
   )
   expect(await readArtwork(scope, "category", "owner", true)).toEqual({
     url: null,
