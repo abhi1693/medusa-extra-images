@@ -54,7 +54,7 @@
   },
   "peerDependencies": {
     "@medusajs/framework": "2.22.2",
-    "@medusajs/medusa": "2.22.2",
+    "@medusajs/medusa": "2.23.2",
     "@medusajs/admin-sdk": "2.22.2",
     "@medusajs/js-sdk": "2.22.2",
     "@medusajs/ui": "4.2.9",
@@ -66,7 +66,7 @@
   "devDependencies": {
     "@medusajs/cli": "2.22.2",
     "@medusajs/framework": "2.22.2",
-    "@medusajs/medusa": "2.22.2",
+    "@medusajs/medusa": "2.23.2",
     "@medusajs/admin-sdk": "2.22.2",
     "@medusajs/js-sdk": "2.22.2",
     "@medusajs/ui": "4.2.9",
