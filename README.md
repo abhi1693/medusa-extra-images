@@ -1,12 +1,12 @@
 # Medusa Extra Images
 
 [![CI](https://github.com/abhi1693/medusa-extra-images/actions/workflows/checks.yml/badge.svg?branch=master)](https://github.com/abhi1693/medusa-extra-images/actions/workflows/checks.yml)
-[![Medusa 2.25.4](https://img.shields.io/badge/Medusa-2.25.4-7c3aed)](https://docs.medusajs.com/)
+[![Medusa 2.25.5](https://img.shields.io/badge/Medusa-2.25.5-7c3aed)](https://docs.medusajs.com/)
 [![MIT license](https://img.shields.io/github/license/abhi1693/medusa-extra-images)](LICENSE)
 [![Sponsor](https://img.shields.io/badge/Sponsor-abhi1693-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/abhi1693)
 
 Collection and category images chosen from their native member-product media.
-Medusa **2.25.4**, UI **4.3.11**, React **19.3.1** and Router **7** consuming Admin.
+Medusa **2.25.5**, UI **4.3.12**, React **19.3.1** and Router **7** consuming Admin.
 
 ## Behavior
 
@@ -33,7 +33,7 @@ or failed image loads.
 Install the plugin from npm.
 
 ```sh
-npm install @abhi1693/medusa-extra-images@0.0.3
+npm install @abhi1693/medusa-extra-images@0.1.0
 ```
 
 To install a source revision, pin a reviewed commit:
