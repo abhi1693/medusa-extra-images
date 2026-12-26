@@ -15,7 +15,7 @@ it("supports every independent option combination and rejects disabled data acce
               ? { categoriesEnabled, collectionsEnabled }
               : {
                   retrieveProductCollection: native,
-                  retrieveProductCategory: native,
+                  listProductCategories: native,
                 },
         }
       expect(imageFeatures(scope)).toEqual({
@@ -82,10 +82,7 @@ it("re-enabling reveals unchanged owned records", async () => {
       key === "extra_images"
         ? storage
         : {
-            retrieveProductCategory: async () => ({
-              is_active: true,
-              is_internal: false,
-            }),
+            listProductCategories: async () => [{ id: "owner" }],
             retrieveProductCollection: async () => ({ id: "collection" }),
           },
   }

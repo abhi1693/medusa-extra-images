@@ -59,8 +59,11 @@ async function owner(
     await product.retrieveProductCollection(id)
     return
   }
-  const category = await product.retrieveProductCategory(id)
-  if (publicOnly && (!category.is_active || category.is_internal))
+  const [category] = await product.listProductCategories(
+    { id, ...(publicOnly ? { is_active: true, is_internal: false } : {}) },
+    { select: ["id"], take: 1 }
+  )
+  if (!category)
     throw new MedusaError(MedusaError.Types.NOT_FOUND, "Category not found")
 }
 export async function readArtwork(
